@@ -1,1 +1,1141 @@
-<h1>anh nguyen dep trai </h1>
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Quản lý bán sách</title>
+
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== CUSTOM STYLES ===== */
+
+        /* Smooth transitions & subtle shadows */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Toast notification */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            padding: 14px 24px;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #f8fafc;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            max-width: 400px;
+            transform: translateX(120%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            font-size: 0.95rem;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 5px solid #22c55e;
+        }
+
+        .toast.error {
+            border-left: 5px solid #ef4444;
+        }
+
+        .toast.info {
+            border-left: 5px solid #3b82f6;
+        }
+
+        /* Scrollbar tối giản */
+        .scrollable-table {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .scrollable-table::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .scrollable-table::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .scrollable-table::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+        /* Input focus - chỉ giữ outline: none; Tailwind xử lý ring */
+        input:focus,
+        select:focus {
+            outline: none;
+        }
+
+        /* Cart item quantity controls */
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: 0.15s;
+            cursor: pointer;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .qty-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .qty-btn.minus:hover {
+            background: #fca5a5;
+        }
+
+        .qty-btn.plus:hover {
+            background: #86efac;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Card hover */
+        .stat-card {
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================ -->
+    <!--  TOAST CONTAINER                                              -->
+    <!-- ============================================================ -->
+    <div id="toast-container"></div>
+
+    <!-- ============================================================ -->
+    <!--  MAIN APP WRAPPER                                            -->
+    <!-- ============================================================ -->
+    <div class="min-h-screen bg-slate-50">
+
+        <!-- ===================== HEADER ===================== -->
+        <header class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-book-open text-2xl"></i>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Quản lý bán sách</h1>
+                    <span class="hidden sm:inline text-indigo-200 text-sm font-light ml-2">| BookStore</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-indigo-800/50 px-4 py-2 rounded-full">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="clockDisplay" class="font-mono">--:--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================== NAV TABS ===================== -->
+        <nav class="bg-white border-b border-slate-200 sticky top-[72px] z-40 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex gap-1 sm:gap-2 overflow-x-auto py-2">
+                    <button data-tab="inventory"
+                        class="tab-btn px-4 sm:px-6 py-2.5 rounded-t-lg font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap border-b-2 border-transparent hover:bg-slate-100 text-slate-600">
+                        <i class="fa-solid fa-warehouse"></i> Kho sách
+                    </button>
+                    <button data-tab="pos"
+                        class="tab-btn px-4 sm:px-6 py-2.5 rounded-t-lg font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap border-b-2 border-transparent hover:bg-slate-100 text-slate-600">
+                        <i class="fa-solid fa-cart-shopping"></i> Bán hàng
+                    </button>
+                    <button data-tab="history"
+                        class="tab-btn px-4 sm:px-6 py-2.5 rounded-t-lg font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap border-b-2 border-transparent hover:bg-slate-100 text-slate-600">
+                        <i class="fa-solid fa-chart-simple"></i> Lịch sử & Báo cáo
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- ========================================================== -->
+            <!--  TAB 1: INVENTORY                                           -->
+            <!-- ========================================================== -->
+            <section id="panel-inventory" class="tab-panel active">
+
+                <!-- Action bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-warehouse text-indigo-600"></i> Quản lý kho sách
+                    </h2>
+                    <button id="btnOpenAddBook"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> Thêm sách
+                    </button>
+                </div>
+
+                <!-- Search & filter -->
+                <div
+                    class="flex flex-wrap items-center gap-3 mb-5 bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex-1 min-w-[180px] relative">
+                        <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="searchInventory" type="text" placeholder="Tìm theo tên hoặc danh mục..."
+                            class="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-400 text-sm bg-slate-50" />
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                        <i class="fa-regular fa-circle-check text-indigo-500"></i>
+                        <span id="inventoryCount">0</span> sách
+                    </div>
+                </div>
+
+                <!-- Inventory table -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="scrollable-table">
+                        <table class="w-full text-sm">
+                            <thead
+                                class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 sticky top-0 z-10">
+                                <tr>
+                                    <th class="px-4 py-3 text-left">Tên sách</th>
+                                    <th class="px-4 py-3 text-left">Tác giả</th>
+                                    <th class="px-4 py-3 text-left">Danh mục</th>
+                                    <th class="px-4 py-3 text-right">Giá (VNĐ)</th>
+                                    <th class="px-4 py-3 text-center">Tồn kho</th>
+                                    <th class="px-4 py-3 text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <!-- Rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== MODAL: Add / Edit Book ===== -->
+                <div id="bookModal"
+                    class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm hidden transition-opacity">
+                    <div
+                        class="bg-white rounded-2xl w-full max-w-lg mx-4 p-6 shadow-2xl transform transition-all scale-95">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 id="bookModalTitle" class="text-xl font-bold text-slate-800">
+                                <i class="fa-solid fa-book text-indigo-600 mr-2"></i> Thêm sách mới
+                            </h3>
+                            <button id="btnCloseModal"
+                                class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+                        </div>
+                        <form id="bookForm" autocomplete="off">
+                            <input type="hidden" id="editBookId" value="" />
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Tên sách *</label>
+                                    <input id="bookName" type="text" required
+                                        class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Tác giả *</label>
+                                    <input id="bookAuthor" type="text" required
+                                        class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Danh mục *</label>
+                                    <select id="bookCategory" required
+                                        class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400">
+                                        <option value="Văn học">Văn học</option>
+                                        <option value="Kinh tế">Kinh tế</option>
+                                        <option value="Khoa học">Khoa học</option>
+                                        <option value="Tâm lý">Tâm lý</option>
+                                        <option value="Giáo dục">Giáo dục</option>
+                                        <option value="Kỹ năng sống">Kỹ năng sống</option>
+                                        <option value="Thiếu nhi">Thiếu nhi</option>
+                                        <option value="Khác">Khác</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Giá bán (VNĐ) *</label>
+                                    <input id="bookPrice" type="number" min="0" step="1000" required
+                                        class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Số lượng tồn kho
+                                        *</label>
+                                    <input id="bookQuantity" type="number" min="0" required
+                                        class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400" />
+                                </div>
+                            </div>
+                            <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                                <button type="button" id="btnCancelModal"
+                                    class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 transition text-sm font-medium">Hủy</button>
+                                <button type="submit"
+                                    class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition text-sm font-medium shadow-sm">
+                                    <i class="fa-regular fa-floppy-disk mr-1"></i> Lưu
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!--  TAB 2: POS (Bán hàng)                                     -->
+            <!-- ========================================================== -->
+            <section id="panel-pos" class="tab-panel">
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- LEFT: Danh sách sách để chọn -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                        <h3 class="text-lg font-bold text-slate-700 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-list text-indigo-500"></i> Chọn sách
+                            <span class="text-sm font-normal text-slate-400 ml-2">(nhấn vào để thêm)</span>
+                        </h3>
+                        <div class="relative mb-3">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input id="posSearch" type="text" placeholder="Tìm sách theo tên..."
+                                class="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-400" />
+                        </div>
+                        <div class="max-h-[420px] overflow-y-auto pr-1" id="posBookList">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Giỏ hàng -->
+                    <div class="lg:col-span-1 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-700 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-cart-shopping text-indigo-500"></i> Giỏ hàng
+                            <span class="ml-auto text-sm font-normal text-slate-400" id="cartCount">0</span>
+                        </h3>
+
+                        <div id="cartItems" class="flex-1 max-h-[340px] overflow-y-auto space-y-2 mb-3">
+                            <!-- Rendered by JS -->
+                            <div class="empty-state text-sm py-8">
+                                <i class="fa-regular fa-cart-plus"></i>
+                                <p>Giỏ hàng trống</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-200 pt-3 mt-auto">
+                            <div class="flex justify-between text-sm text-slate-600 mb-1">
+                                <span>Tạm tính</span>
+                                <span id="cartSubtotal">0 VNĐ</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-bold text-slate-800 mb-3">
+                                <span>Tổng cộng</span>
+                                <span id="cartTotal" class="text-indigo-700">0 VNĐ</span>
+                            </div>
+                            <button id="btnCheckout"
+                                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg font-bold text-sm transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-check"></i> Thanh toán
+                            </button>
+                            <button id="btnClearCart"
+                                class="w-full mt-2 text-slate-400 hover:text-red-500 text-sm transition text-center">
+                                <i class="fa-regular fa-trash-can"></i> Xóa giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!--  TAB 3: HISTORY & DASHBOARD                                -->
+            <!-- ========================================================== -->
+            <section id="panel-history" class="tab-panel">
+
+                <!-- Stats cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div
+                        class="stat-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Tổng doanh thu</p>
+                            <p id="statRevenue" class="text-2xl font-bold text-slate-800">0 VNĐ</p>
+                        </div>
+                    </div>
+                    <div
+                        class="stat-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Số sách đã bán</p>
+                            <p id="statBooksSold" class="text-2xl font-bold text-slate-800">0</p>
+                        </div>
+                    </div>
+                    <div
+                        class="stat-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Tổng hóa đơn</p>
+                            <p id="statOrders" class="text-2xl font-bold text-slate-800">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order list -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+                        <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Lịch sử bán hàng
+                        </h3>
+                        <button id="btnClearHistory" class="text-sm text-red-400 hover:text-red-600 transition">
+                            <i class="fa-regular fa-trash-can"></i> Xóa tất cả
+                        </button>
+                    </div>
+                    <div class="scrollable-table max-h-[420px]">
+                        <table class="w-full text-sm">
+                            <thead
+                                class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 sticky top-0 z-10">
+                                <tr>
+                                    <th class="px-4 py-3 text-left">Mã hóa đơn</th>
+                                    <th class="px-4 py-3 text-left">Ngày bán</th>
+                                    <th class="px-4 py-3 text-left">Chi tiết</th>
+                                    <th class="px-4 py-3 text-right">Tổng tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===================== FOOTER ===================== -->
+        <footer class="border-t border-slate-200 bg-white mt-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-slate-400">
+                © 2026 BookStore · Quản lý bán sách · Dữ liệu lưu trữ trên trình duyệt
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  JAVASCRIPT — TOÀN BỘ LOGIC                                  -->
+    <!-- ============================================================ -->
+    <script>
+        /**
+         * =================================================================
+         *  BOOK SALES MANAGEMENT — Single File Application
+         *  Tech: Vanilla JS ES6+, LocalStorage, TailwindCSS
+         *  Structure: 3 tabs (Inventory, POS, History)
+         * =================================================================
+         */
+
+        // ============================
+        // 1. DATA LAYER
+        // ============================
+
+        const STORAGE_KEYS = {
+            BOOKS: 'bookstore_books',
+            ORDERS: 'bookstore_orders',
+        };
+
+        /** Lấy danh sách sách từ LocalStorage */
+        function getBooks() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEYS.BOOKS);
+                return data ? JSON.parse(data) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        /** Lưu danh sách sách vào LocalStorage */
+        function saveBooks(books) {
+            localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(books));
+        }
+
+        /** Lấy danh sách hóa đơn từ LocalStorage */
+        function getOrders() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                return data ? JSON.parse(data) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        /** Lưu danh sách hóa đơn vào LocalStorage */
+        function saveOrders(orders) {
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+        }
+
+        /** Tạo ID duy nhất */
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        /** Format tiền VNĐ */
+        function formatPrice(amount) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        }
+
+        /** Format ngày giờ */
+        function formatDate(iso) {
+            const d = new Date(iso);
+            return d.toLocaleString('vi-VN', { hour12: false });
+        }
+
+        /** Format ngày ngắn */
+        function formatDateShort(iso) {
+            const d = new Date(iso);
+            return d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ============================
+        // 2. MOCK DATA (khởi tạo lần đầu)
+        // ============================
+
+        function initMockData() {
+            if (localStorage.getItem(STORAGE_KEYS.BOOKS)) return; // đã có dữ liệu
+
+            const mockBooks = [
+                {
+                    id: 'b1', name: 'Đắc Nhân Tâm', author: 'Dale Carnegie', category: 'Tâm lý', price: 98000,
+                    quantity: 12
+                },
+                {
+                    id: 'b2', name: 'Nhà Giả Kim', author: 'Paulo Coelho', category: 'Văn học', price: 85000,
+                    quantity: 8
+                },
+                {
+                    id: 'b3', name: 'Sapiens', author: 'Yuval Noah Harari', category: 'Khoa học', price: 135000,
+                    quantity: 5
+                },
+                {
+                    id: 'b4', name: 'Dám Nghĩ Lớn', author: 'David J. Schwartz', category: 'Kỹ năng sống', price: 115000,
+                    quantity: 10
+                },
+                {
+                    id: 'b5', name: 'Tôi Tài Giỏi, Bạn Cũng Thế', author: 'Adam Khoo', category: 'Giáo dục', price: 125000,
+                    quantity: 7
+                },
+            ];
+            saveBooks(mockBooks);
+            saveOrders([]);
+        }
+
+        // ============================
+        // 3. TOAST NOTIFICATIONS
+        // ============================
+
+        function showToast(message, type = 'info', duration = 2800) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: 'fa-regular fa-circle-check',
+                error: 'fa-regular fa-circle-xmark',
+                info: 'fa-regular fa-circle-info',
+            };
+            const icon = icons[type] || icons.info;
+
+            toast.innerHTML = `<i class="${icon} text-lg"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            // Trigger hiệu ứng
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 350);
+            }, duration);
+        }
+
+        // ============================
+        // 4. INVENTORY MODULE
+        // ============================
+
+        let books = [];
+        let editingBookId = null;
+
+        function loadInventory() {
+            books = getBooks();
+            renderInventoryTable();
+            updateInventoryCount();
+        }
+
+        function renderInventoryTable(filter = '') {
+            const tbody = document.getElementById('inventoryTableBody');
+            const search = filter.toLowerCase().trim();
+
+            let filtered = books;
+            if (search) {
+                filtered = books.filter(b =>
+                    b.name.toLowerCase().includes(search) ||
+                    b.category.toLowerCase().includes(search)
+                );
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr><td colspan="6" class="text-center py-8 text-slate-400 text-sm">
+                        <i class="fa-regular fa-face-frown text-2xl block mb-2"></i>
+                        Không tìm thấy sách nào
+                    </td></tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(b => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                    <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(b.name)}</td>
+                    <td class="px-4 py-3 text-slate-600">${escapeHtml(b.author)}</td>
+                    <td class="px-4 py-3"><span class="badge">${escapeHtml(b.category)}</span></td>
+                    <td class="px-4 py-3 text-right font-medium text-slate-700">${formatPrice(b.price)}</td>
+                    <td class="px-4 py-3 text-center">
+                        <span class="${b.quantity <= 3 ? 'text-red-500 font-bold' : 'text-slate-600'}">${b.quantity}</span>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        <button onclick="editBook('${b.id}')" class="text-indigo-500 hover:text-indigo-700 mx-1 transition" title="Sửa">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="deleteBook('${b.id}')" class="text-red-400 hover:text-red-600 mx-1 transition" title="Xóa">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateInventoryCount() {
+            document.getElementById('inventoryCount').textContent = books.length;
+        }
+
+        /** Escape HTML để tránh XSS */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ---- Thêm / Sửa sách ----
+
+        function openAddBookModal() {
+            editingBookId = null;
+            document.getElementById('bookModalTitle').textContent = '📖 Thêm sách mới';
+            document.getElementById('editBookId').value = '';
+            document.getElementById('bookForm').reset();
+            document.getElementById('bookModal').classList.remove('hidden');
+            document.getElementById('bookName').focus();
+        }
+
+        function editBook(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            editingBookId = id;
+            document.getElementById('bookModalTitle').textContent = '✏️ Sửa thông tin sách';
+            document.getElementById('editBookId').value = id;
+            document.getElementById('bookName').value = book.name;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookCategory').value = book.category;
+            document.getElementById('bookPrice').value = book.price;
+            document.getElementById('bookQuantity').value = book.quantity;
+            document.getElementById('bookModal').classList.remove('hidden');
+            document.getElementById('bookName').focus();
+        }
+
+        function closeBookModal() {
+            document.getElementById('bookModal').classList.add('hidden');
+        }
+
+        function handleBookFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            const category = document.getElementById('bookCategory').value;
+            const price = parseInt(document.getElementById('bookPrice').value) || 0;
+            const quantity = parseInt(document.getElementById('bookQuantity').value) || 0;
+
+            if (!name || !author || price < 0 || quantity < 0) {
+                showToast('Vui lòng nhập đầy đủ thông tin hợp lệ.', 'error');
+                return;
+            }
+
+            const editId = document.getElementById('editBookId').value;
+
+            if (editId) {
+                // Sửa
+                const idx = books.findIndex(b => b.id === editId);
+                if (idx === -1) return;
+                books[idx] = { ...books[idx], name, author, category, price, quantity };
+                saveBooks(books);
+                showToast('✅ Cập nhật sách thành công!', 'success');
+            } else {
+                // Thêm mới
+                const newBook = {
+                    id: generateId(),
+                    name,
+                    author,
+                    category,
+                    price,
+                    quantity,
+                };
+                books.push(newBook);
+                saveBooks(books);
+                showToast('📚 Đã thêm sách mới!', 'success');
+            }
+
+            closeBookModal();
+            loadInventory();
+            renderPosBookList();
+            updatePosSearch();
+        }
+
+        function deleteBook(id) {
+            if (!confirm('Bạn có chắc muốn xóa sách này?')) return;
+            books = books.filter(b => b.id !== id);
+            saveBooks(books);
+            loadInventory();
+            renderPosBookList();
+            updatePosSearch();
+            showToast('🗑️ Đã xóa sách.', 'info');
+        }
+
+        // ============================
+        // 5. POS MODULE (Bán hàng)
+        // ============================
+
+        let cart = []; // [{ bookId, name, price, quantity, maxQuantity }]
+
+        function renderPosBookList(filter = '') {
+            const container = document.getElementById('posBookList');
+            const search = filter.toLowerCase().trim();
+
+            let available = books.filter(b => b.quantity > 0);
+            if (search) {
+                available = available.filter(b => b.name.toLowerCase().includes(search));
+            }
+
+            if (available.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state text-sm py-6">
+                        <i class="fa-regular fa-face-frown"></i>
+                        <p>${search ? 'Không tìm thấy sách' : 'Kho sách đang trống'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = available.map(b => `
+                <div class="flex items-center justify-between p-3 border-b border-slate-100 hover:bg-slate-50 rounded-lg cursor-pointer transition"
+                     onclick="addToCart('${b.id}')">
+                    <div>
+                        <p class="font-medium text-slate-800 text-sm">${escapeHtml(b.name)}</p>
+                        <p class="text-xs text-slate-400">${escapeHtml(b.author)} · ${escapeHtml(b.category)}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-semibold text-indigo-600 text-sm">${formatPrice(b.price)}</p>
+                        <p class="text-xs text-slate-400">Còn ${b.quantity}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePosSearch() {
+            const q = document.getElementById('posSearch').value;
+            renderPosBookList(q);
+        }
+
+        // ---- Giỏ hàng ----
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book || book.quantity <= 0) {
+                showToast('Sách này đã hết hàng!', 'error');
+                return;
+            }
+
+            const existing = cart.find(c => c.bookId === bookId);
+            if (existing) {
+                if (existing.quantity >= book.quantity) {
+                    showToast('Không thể thêm thêm, đã đạt số lượng tồn kho.', 'error');
+                    return;
+                }
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    bookId: book.id,
+                    name: book.name,
+                    price: book.price,
+                    quantity: 1,
+                    maxQuantity: book.quantity,
+                });
+            }
+
+            renderCart();
+            showToast(`➕ Đã thêm "${book.name}" vào giỏ`, 'success');
+        }
+
+        function removeFromCart(bookId) {
+            cart = cart.filter(c => c.bookId !== bookId);
+            renderCart();
+        }
+
+        function updateCartQuantity(bookId, delta) {
+            const item = cart.find(c => c.bookId === bookId);
+            if (!item) return;
+
+            const book = books.find(b => b.id === bookId);
+            const maxQ = book ? book.quantity : item.maxQuantity;
+
+            const newQ = item.quantity + delta;
+            if (newQ < 1) {
+                removeFromCart(bookId);
+                return;
+            }
+            if (newQ > maxQ) {
+                showToast(`Chỉ còn ${maxQ} cuốn trong kho.`, 'error');
+                return;
+            }
+            item.quantity = newQ;
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const countEl = document.getElementById('cartCount');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const totalEl = document.getElementById('cartTotal');
+
+            countEl.textContent = cart.reduce((sum, c) => sum + c.quantity, 0);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state text-sm py-8">
+                        <i class="fa-regular fa-cart-plus"></i>
+                        <p>Giỏ hàng trống</p>
+                    </div>
+                `;
+                subtotalEl.textContent = '0 VNĐ';
+                totalEl.textContent = '0 VNĐ';
+                return;
+            }
+
+            container.innerHTML = cart.map(c => `
+                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-slate-800 text-sm truncate">${escapeHtml(c.name)}</p>
+                        <p class="text-xs text-slate-400">${formatPrice(c.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-1 ml-2">
+                        <button onclick="updateCartQuantity('${c.bookId}', -1)" class="qty-btn minus text-sm">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="w-7 text-center font-semibold text-sm">${c.quantity}</span>
+                        <button onclick="updateCartQuantity('${c.bookId}', 1)" class="qty-btn plus text-sm">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button onclick="removeFromCart('${c.bookId}')" class="text-red-400 hover:text-red-600 ml-1 text-sm">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
+            subtotalEl.textContent = formatPrice(subtotal);
+            totalEl.textContent = formatPrice(subtotal);
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (!confirm('Xóa tất cả sách trong giỏ?')) return;
+            cart = [];
+            renderCart();
+            showToast('🧹 Đã xóa giỏ hàng.', 'info');
+        }
+
+        // ---- Thanh toán ----
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Giỏ hàng trống, không thể thanh toán.', 'error');
+                return;
+            }
+
+            // Kiểm tra tồn kho lần cuối
+            for (const item of cart) {
+                const book = books.find(b => b.id === item.bookId);
+                if (!book || book.quantity < item.quantity) {
+                    showToast(`Sách "${item.name}" không đủ số lượng tồn kho.`, 'error');
+                    return;
+                }
+            }
+
+            // Trừ số lượng sách
+            for (const item of cart) {
+                const book = books.find(b => b.id === item.bookId);
+                if (book) {
+                    book.quantity -= item.quantity;
+                }
+            }
+            saveBooks(books);
+
+            // Tạo hóa đơn
+            const order = {
+                id: 'HD-' + Date.now().toString(36).toUpperCase(),
+                date: new Date().toISOString(),
+                items: cart.map(c => ({
+                    bookId: c.bookId,
+                    name: c.name,
+                    price: c.price,
+                    quantity: c.quantity,
+                })),
+                total: cart.reduce((sum, c) => sum + c.price * c.quantity, 0),
+            };
+
+            const orders = getOrders();
+            orders.push(order);
+            saveOrders(orders);
+
+            // Xóa giỏ
+            cart = [];
+            renderCart();
+            loadInventory();
+            renderPosBookList();
+            updatePosSearch();
+            renderHistory();
+            updateDashboard();
+
+            showToast(`✅ Thanh toán thành công! Mã HD: ${order.id}`, 'success', 3500);
+        }
+
+        // ============================
+        // 6. HISTORY & DASHBOARD
+        // ============================
+
+        function renderHistory() {
+            const tbody = document.getElementById('historyTableBody');
+            const orders = getOrders();
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `
+                    <tr><td colspan="4" class="text-center py-8 text-slate-400 text-sm">
+                        <i class="fa-regular fa-receipt text-2xl block mb-2"></i>
+                        Chưa có hóa đơn nào
+                    </td></tr>
+                `;
+                return;
+            }
+
+            // Sắp xếp mới nhất lên đầu
+            const sorted = [...orders].reverse();
+
+            tbody.innerHTML = sorted.map(o => {
+                const detail = o.items.map(i =>
+                    `${i.name} (x${i.quantity})`
+                ).join(', ');
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="px-4 py-3 font-mono text-sm font-semibold text-indigo-600">${o.id}</td>
+                        <td class="px-4 py-3 text-sm text-slate-600">${formatDate(o.date)}</td>
+                        <td class="px-4 py-3 text-sm text-slate-600 max-w-[200px] truncate" title="${escapeHtml(detail)}">
+                            ${escapeHtml(detail)}
+                        </td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-700">${formatPrice(o.total)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateDashboard() {
+            const orders = getOrders();
+            const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+            const totalBooksSold = orders.reduce((sum, o) =>
+                sum + o.items.reduce((s, i) => s + i.quantity, 0), 0
+            );
+
+            document.getElementById('statRevenue').textContent = formatPrice(totalRevenue);
+            document.getElementById('statBooksSold').textContent = totalBooksSold;
+            document.getElementById('statOrders').textContent = orders.length;
+        }
+
+        function clearHistory() {
+            if (!confirm('Xóa toàn bộ lịch sử bán hàng? Hành động này không thể hoàn tác.')) return;
+            saveOrders([]);
+            renderHistory();
+            updateDashboard();
+            showToast('🗑️ Đã xóa toàn bộ lịch sử.', 'info');
+        }
+
+        // ============================
+        // 7. TAB SWITCHING
+        // ============================
+
+        function switchTab(tabId) {
+            // Ẩn tất cả panel
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            // Hiện panel đích
+            const panel = document.getElementById('panel-' + tabId);
+            if (panel) panel.classList.add('active');
+
+            // Cập nhật style cho nút tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'text-indigo-700', 'bg-indigo-50');
+                btn.classList.add('text-slate-600', 'border-transparent');
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('border-indigo-600', 'text-indigo-700', 'bg-indigo-50');
+                    btn.classList.remove('text-slate-600', 'border-transparent');
+                }
+            });
+
+            // Refresh dữ liệu khi chuyển tab
+            if (tabId === 'inventory') {
+                loadInventory();
+            } else if (tabId === 'pos') {
+                renderPosBookList();
+                renderCart();
+            } else if (tabId === 'history') {
+                renderHistory();
+                updateDashboard();
+            }
+        }
+
+        // ============================
+        // 8. CLOCK
+        // ============================
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clockDisplay').textContent = now.toLocaleTimeString('vi-VN', { hour12: false });
+        }
+
+        // ============================
+        // 9. INITIALIZATION
+        // ============================
+
+        function init() {
+            // Khởi tạo dữ liệu mẫu nếu chưa có
+            initMockData();
+
+            // Load dữ liệu
+            books = getBooks();
+
+            // Gắn sự kiện
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.dataset.tab);
+                });
+            });
+
+            // Inventory
+            document.getElementById('btnOpenAddBook').addEventListener('click', openAddBookModal);
+            document.getElementById('btnCloseModal').addEventListener('click', closeBookModal);
+            document.getElementById('btnCancelModal').addEventListener('click', closeBookModal);
+            document.getElementById('bookForm').addEventListener('submit', handleBookFormSubmit);
+            // Đóng modal khi click ra ngoài
+            document.getElementById('bookModal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeBookModal();
+            });
+
+            document.getElementById('searchInventory').addEventListener('input', (e) => {
+                renderInventoryTable(e.target.value);
+            });
+
+            // POS
+            document.getElementById('posSearch').addEventListener('input', updatePosSearch);
+            document.getElementById('btnCheckout').addEventListener('click', checkout);
+            document.getElementById('btnClearCart').addEventListener('click', clearCart);
+
+            // History
+            document.getElementById('btnClearHistory').addEventListener('click', clearHistory);
+
+            // Clock
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // Render lần đầu
+            loadInventory();
+            renderPosBookList();
+            renderCart();
+            renderHistory();
+            updateDashboard();
+
+            // Mặc định tab Inventory active (đã có sẵn class active)
+            // Đảm bảo nút inventory được highlight
+            document.querySelector('.tab-btn[data-tab="inventory"]')?.click();
+
+            console.log('📚 BookStore ready!');
+        }
+
+        // Khởi chạy khi DOM sẵn sàng
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+</body>
+
+</html>
