@@ -27,17 +27,16 @@
 
         body {
             background: #fdf6f0;
-            /* pastel nền */
             color: #3d3d3d;
         }
 
-        /* Navbar cố định */
+        /* Navbar cố định trong suốt */
         .navbar {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            border-bottom: 1px solid rgba(255, 215, 215, 0.3);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid rgba(255, 215, 215, 0.25);
         }
 
         .nav-link {
@@ -55,7 +54,6 @@
             width: 0;
             height: 2.5px;
             background: #f4a7bb;
-            /* pastel pink */
             border-radius: 4px;
             transition: 0.3s;
         }
@@ -68,7 +66,6 @@
             width: 100%;
         }
 
-        /* Section title */
         .section-title {
             font-weight: 700;
             color: #4a4a4a;
@@ -77,146 +74,82 @@
 
         .section-title span {
             background: linear-gradient(135deg, #f9c5d1, #f4a7bb);
-            padding: 0 12px;
-            border-radius: 30px;
+            padding: 0 16px;
+            border-radius: 40px;
             display: inline-block;
             color: #fff;
             font-weight: 600;
         }
 
-        /* Card dự án / bài tập */
+        /* Card dự án / bài tập với hiệu ứng pop-up */
         .card-item {
             background: #ffffffdd;
             backdrop-filter: blur(4px);
             border-radius: 24px;
             border: 1px solid rgba(255, 220, 220, 0.3);
-            transition: 0.3s ease;
-            box-shadow: 0 8px 24px rgba(244, 167, 187, 0.08);
+            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 24px rgba(244, 167, 187, 0.06);
+            opacity: 0;
+            transform: translateY(30px) scale(0.92);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .card-item:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px rgba(244, 167, 187, 0.18);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 16px 40px rgba(244, 167, 187, 0.2);
             border-color: #f9c5d1;
         }
 
+        /* Kỹ năng tags */
+        .skill-tag {
+            background: #fce4e8;
+            color: #6b4b4f;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: opacity 0.5s ease, transform 0.5s ease, background 0.2s;
+        }
+
+        .skill-tag.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .skill-tag:hover {
+            background: #f9c5d1;
+            border-color: #f4a7bb;
+        }
+
         /* Avatar */
-        .avatar-preview {
+        .avatar {
             width: 140px;
             height: 140px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #fce4e8;
             transition: 0.3s;
-            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(244, 167, 187, 0.15);
         }
 
-        .avatar-preview:hover {
+        .avatar:hover {
             border-color: #f4a7bb;
             transform: scale(1.02);
         }
 
-        /* Button pastel */
-        .btn-pastel {
-            background: #fce4e8;
-            color: #6b4b4f;
-            font-weight: 600;
-            padding: 10px 24px;
-            border-radius: 40px;
-            transition: 0.25s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-pastel:hover {
-            background: #f9c5d1;
-            color: #3d2b2e;
-            transform: scale(1.02);
-            box-shadow: 0 8px 20px rgba(244, 167, 187, 0.25);
-        }
-
-        /* Skill tags */
-        .skill-tag {
-            background: #fce4e8;
-            color: #6b4b4f;
-            padding: 6px 18px;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid transparent;
-        }
-
-        .skill-tag:hover {
-            background: #f9c5d1;
-            border-color: #f4a7bb;
-            transform: scale(1.02);
-        }
-
-        .skill-tag .remove-skill {
-            cursor: pointer;
-            color: #b07a85;
-            font-size: 0.8rem;
-            transition: 0.2s;
-        }
-
-        .skill-tag .remove-skill:hover {
-            color: #d14a5a;
-        }
-
-        /* Toast */
-        #toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            pointer-events: none;
-        }
-
-        .toast {
-            pointer-events: auto;
-            padding: 12px 24px;
-            border-radius: 30px;
-            background: #ffffffec;
-            backdrop-filter: blur(8px);
-            color: #3d3d3d;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 240px;
-            transform: translateX(120%);
-            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            border-left: 5px solid #f4a7bb;
-            font-weight: 500;
-        }
-
-        .toast.show {
-            transform: translateX(0);
-        }
-
-        .toast.success {
-            border-left-color: #7bc8a4;
-        }
-
-        .toast.error {
-            border-left-color: #e68484;
-        }
-
-        .toast.info {
-            border-left-color: #8fb9d9;
-        }
-
-        /* Fade-in animation */
+        /* Hiệu ứng fade-in cho section */
         .fade-section {
             opacity: 0;
-            transform: translateY(35px);
+            transform: translateY(30px);
             transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -226,29 +159,9 @@
             transform: translateY(0);
         }
 
-        /* Modal */
-        .modal-overlay {
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(6px);
-        }
-
-        /* File input style */
-        .file-input-custom {
-            border: 1px dashed #d4b5bc;
-            border-radius: 16px;
-            padding: 12px;
-            background: #fcf4f6;
-            transition: 0.2s;
-        }
-
-        .file-input-custom:hover {
-            background: #fce4e8;
-            border-color: #f4a7bb;
-        }
-
-        /* Responsive tweaks */
+        /* Responsive */
         @media (max-width: 640px) {
-            .avatar-preview {
+            .avatar {
                 width: 100px;
                 height: 100px;
             }
@@ -257,9 +170,6 @@
 </head>
 
 <body>
-
-    <!-- ========== TOAST ========== -->
-    <div id="toast-container"></div>
 
     <!-- ========== HEADER / NAVBAR ========== -->
     <header class="navbar fixed top-0 left-0 w-full z-50 py-3 px-4 sm:px-8">
@@ -284,63 +194,24 @@
         <!-- ========================================================= -->
         <section id="hero" class="fade-section scroll-mt-24">
             <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-                <!-- Avatar + upload -->
+                <!-- Avatar -->
                 <div class="flex-shrink-0">
-                    <label for="avatarInput" class="cursor-pointer block">
-                        <img id="avatarPreview" src="" alt="Avatar"
-                            class="avatar-preview shadow-lg shadow-[#f4a7bb]/20" />
-                        <input type="file" id="avatarInput" accept="image/*" class="hidden" />
-                    </label>
-                    <p class="text-xs text-center text-[#b07a85] mt-2">Nhấn vào ảnh để đổi</p>
+                    <img id="avatarPreview"
+                        src="https://ui-avatars.com/api/?name=Minh+Anh&background=f4a7bb&color=fff&size=140&font-size=0.5"
+                        alt="Avatar" class="avatar" />
                 </div>
                 <!-- Thông tin -->
                 <div class="flex-1 text-center md:text-left">
                     <h1 class="text-4xl sm:text-5xl font-bold text-[#4a2e32] leading-tight">
-                        <span id="profileNameDisplay">Nguyễn Thị Ánh</span>
+                        Minh Anh Nguyễn
                     </h1>
                     <p class="text-xl text-[#6b4b4f] font-medium mt-2">
-                        <span id="profileTitleDisplay">Nhà thiết kế UI/UX</span>
+                        Nhà thiết kế UI/UX &amp; Front-end
                     </p>
-                    <p id="profileBioDisplay" class="text-[#5a4a4d] mt-4 max-w-lg leading-relaxed">
-                        Tôi yêu thích tạo ra những trải nghiệm đẹp và ý nghĩa. Là một người theo đuổi sự tối giản và
-                        tinh tế.
+                    <p class="text-[#5a4a4d] mt-4 max-w-lg leading-relaxed">
+                        Tôi đam mê tạo ra những trải nghiệm sống động, tối giản và tinh tế.
+                        Hiện tại tôi tập trung vào thiết kế giao diện và phát triển web.
                     </p>
-                    <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
-                        <button id="btnEditProfile" class="btn-pastel">
-                            <i class="fa-regular fa-pen-to-square mr-1"></i> Chỉnh sửa hồ sơ
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <!-- Modal chỉnh sửa hồ sơ -->
-            <div id="profileModal" class="fixed inset-0 z-[60] modal-overlay flex items-center justify-center hidden">
-                <div class="bg-white rounded-3xl w-full max-w-lg mx-4 p-6 shadow-2xl">
-                    <h3 class="text-2xl font-bold text-[#4a2e32] mb-4">
-                        <i class="fa-regular fa-address-card text-[#f4a7bb] mr-2"></i> Chỉnh sửa hồ sơ
-                    </h3>
-                    <form id="profileForm" class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Họ và tên</label>
-                            <input id="profileName" type="text" required
-                                class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Nghề nghiệp</label>
-                            <input id="profileTitle" type="text" required
-                                class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Giới thiệu</label>
-                            <textarea id="profileBio" rows="3"
-                                class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition"></textarea>
-                        </div>
-                        <div class="flex justify-end gap-3 pt-2">
-                            <button type="button" id="btnCloseProfileModal"
-                                class="px-5 py-2.5 rounded-3xl border border-[#e5cdd2] text-[#6b4b4f] hover:bg-[#fce4e8] transition">Hủy</button>
-                            <button type="submit"
-                                class="px-5 py-2.5 rounded-3xl bg-[#f4a7bb] hover:bg-[#f08ea6] text-white font-semibold transition shadow-sm">Lưu</button>
-                        </div>
-                    </form>
                 </div>
             </div>
         </section>
@@ -349,36 +220,11 @@
         <!-- SECTION: KỸ NĂNG                                           -->
         <!-- ========================================================= -->
         <section id="skills" class="fade-section scroll-mt-24">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="section-title text-3xl sm:text-4xl">
-                    <span>Kỹ năng</span>
-                </h2>
-                <button id="btnAddSkill" class="btn-pastel text-sm">
-                    <i class="fa-solid fa-plus mr-1"></i> Thêm
-                </button>
-            </div>
+            <h2 class="section-title text-3xl sm:text-4xl mb-6">
+                <span>Kỹ năng</span>
+            </h2>
             <div id="skillsContainer" class="flex flex-wrap gap-3">
-                <!-- Rendered by JS -->
-            </div>
-
-            <!-- Modal thêm kỹ năng -->
-            <div id="skillModal" class="fixed inset-0 z-[60] modal-overlay flex items-center justify-center hidden">
-                <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-6 shadow-2xl">
-                    <h3 class="text-xl font-bold text-[#4a2e32] mb-4">
-                        <i class="fa-regular fa-pen-to-square text-[#f4a7bb] mr-2"></i> Thêm kỹ năng
-                    </h3>
-                    <form id="skillForm">
-                        <input type="text" id="skillInput" placeholder="VD: Figma, React, ..."
-                            class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition"
-                            required />
-                        <div class="flex justify-end gap-3 mt-5">
-                            <button type="button" id="btnCloseSkillModal"
-                                class="px-5 py-2.5 rounded-3xl border border-[#e5cdd2] text-[#6b4b4f] hover:bg-[#fce4e8] transition">Hủy</button>
-                            <button type="submit"
-                                class="px-5 py-2.5 rounded-3xl bg-[#f4a7bb] hover:bg-[#f08ea6] text-white font-semibold transition">Thêm</button>
-                        </div>
-                    </form>
-                </div>
+                <!-- Sẽ được render bằng JS -->
             </div>
         </section>
 
@@ -386,61 +232,11 @@
         <!-- SECTION: DỰ ÁN                                             -->
         <!-- ========================================================= -->
         <section id="projects" class="fade-section scroll-mt-24">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="section-title text-3xl sm:text-4xl">
-                    <span>Dự án</span>
-                </h2>
-                <button id="btnAddProject" class="btn-pastel text-sm">
-                    <i class="fa-solid fa-plus mr-1"></i> Thêm
-                </button>
-            </div>
+            <h2 class="section-title text-3xl sm:text-4xl mb-6">
+                <span>Dự án</span>
+            </h2>
             <div id="projectsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Rendered by JS -->
-            </div>
-
-            <!-- Modal thêm/sửa dự án -->
-            <div id="projectModal" class="fixed inset-0 z-[60] modal-overlay flex items-center justify-center hidden">
-                <div class="bg-white rounded-3xl w-full max-w-lg mx-4 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-                    <h3 id="projectModalTitle" class="text-2xl font-bold text-[#4a2e32] mb-4">
-                        <i class="fa-regular fa-pen-to-square text-[#f4a7bb] mr-2"></i> Thêm dự án
-                    </h3>
-                    <form id="projectForm">
-                        <input type="hidden" id="editProjectId" />
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Tên dự án</label>
-                                <input id="projectName" type="text" required
-                                    class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition" />
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Mô tả</label>
-                                <textarea id="projectDesc" rows="2"
-                                    class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition"></textarea>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Link (URL)</label>
-                                <input id="projectLink" type="url"
-                                    class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition"
-                                    placeholder="https://..." />
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Hình ảnh</label>
-                                <div class="file-input-custom">
-                                    <input id="projectImageInput" type="file" accept="image/*"
-                                        class="w-full text-sm text-[#6b4b4f] file:mr-4 file:py-2 file:px-5 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#fce4e8] file:text-[#6b4b4f] hover:file:bg-[#f9c5d1]" />
-                                </div>
-                                <img id="projectImagePreview" src="" class="mt-3 max-h-44 rounded-2xl hidden shadow-sm"
-                                    alt="Preview" />
-                            </div>
-                        </div>
-                        <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-[#f0d6dc]">
-                            <button type="button" id="btnCloseProjectModal"
-                                class="px-5 py-2.5 rounded-3xl border border-[#e5cdd2] text-[#6b4b4f] hover:bg-[#fce4e8] transition">Hủy</button>
-                            <button type="submit"
-                                class="px-5 py-2.5 rounded-3xl bg-[#f4a7bb] hover:bg-[#f08ea6] text-white font-semibold transition shadow-sm">Lưu</button>
-                        </div>
-                    </form>
-                </div>
+                <!-- Sẽ được render bằng JS -->
             </div>
         </section>
 
@@ -448,55 +244,11 @@
         <!-- SECTION: BÀI TẬP                                           -->
         <!-- ========================================================= -->
         <section id="assignments" class="fade-section scroll-mt-24">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="section-title text-3xl sm:text-4xl">
-                    <span>Bài tập</span>
-                </h2>
-                <button id="btnAddAssignment" class="btn-pastel text-sm">
-                    <i class="fa-solid fa-plus mr-1"></i> Thêm
-                </button>
-            </div>
+            <h2 class="section-title text-3xl sm:text-4xl mb-6">
+                <span>Bài tập</span>
+            </h2>
             <div id="assignmentsContainer" class="space-y-4">
-                <!-- Rendered by JS -->
-            </div>
-
-            <!-- Modal thêm/sửa bài tập -->
-            <div id="assignmentModal"
-                class="fixed inset-0 z-[60] modal-overlay flex items-center justify-center hidden">
-                <div class="bg-white rounded-3xl w-full max-w-lg mx-4 p-6 shadow-2xl">
-                    <h3 id="assignmentModalTitle" class="text-2xl font-bold text-[#4a2e32] mb-4">
-                        <i class="fa-regular fa-pen-to-square text-[#f4a7bb] mr-2"></i> Thêm bài tập
-                    </h3>
-                    <form id="assignmentForm">
-                        <input type="hidden" id="editAssignmentId" />
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Tên bài tập</label>
-                                <input id="assignmentName" type="text" required
-                                    class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition" />
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Mô tả</label>
-                                <input id="assignmentDesc" type="text"
-                                    class="w-full px-4 py-3 rounded-2xl border border-[#f0d6dc] bg-[#fdf6f8] focus:ring-2 focus:ring-[#f4a7bb] outline-none transition" />
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-[#6b4b4f] mb-1">Tải file lên</label>
-                                <div class="file-input-custom">
-                                    <input id="assignmentFileInput" type="file"
-                                        class="w-full text-sm text-[#6b4b4f] file:mr-4 file:py-2 file:px-5 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#fce4e8] file:text-[#6b4b4f] hover:file:bg-[#f9c5d1]" />
-                                </div>
-                                <span id="assignmentFileName" class="text-xs text-[#b07a85] block mt-2"></span>
-                            </div>
-                        </div>
-                        <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-[#f0d6dc]">
-                            <button type="button" id="btnCloseAssignmentModal"
-                                class="px-5 py-2.5 rounded-3xl border border-[#e5cdd2] text-[#6b4b4f] hover:bg-[#fce4e8] transition">Hủy</button>
-                            <button type="submit"
-                                class="px-5 py-2.5 rounded-3xl bg-[#f4a7bb] hover:bg-[#f08ea6] text-white font-semibold transition shadow-sm">Lưu</button>
-                        </div>
-                    </form>
-                </div>
+                <!-- Sẽ được render bằng JS -->
             </div>
         </section>
 
@@ -505,7 +257,7 @@
     <!-- ========== FOOTER ========== -->
     <footer class="border-t border-[#f0d6dc] bg-white/50 mt-12 py-6 text-center text-sm text-[#b07a85]">
         <div class="max-w-6xl mx-auto px-4">
-            © 2026 PastelFolio · Lưu trữ trên trình duyệt
+            © 2026 PastelFolio · Dữ liệu mẫu tham khảo
         </div>
     </footer>
 
@@ -515,223 +267,94 @@
     <script>
         /**
          * ============================================================
-         *  PASTEL PORTFOLIO — Single Page với Fade-in & Smooth Scroll
+         *  PASTEL PORTFOLIO — Single Page với Pop-up & Dữ liệu mẫu
          * ============================================================
          */
 
-        // ---------- STORAGE KEYS ----------
-        const STORAGE = {
-            PROFILE: 'pastel_profile',
-            SKILLS: 'pastel_skills',
-            PROJECTS: 'pastel_projects',
-            ASSIGNMENTS: 'pastel_assignments',
+        // ---------- DỮ LIỆU MẪU ----------
+        const sampleData = {
+            skills: ['Figma', 'Adobe XD', 'React', 'Tailwind CSS', 'UI/UX Design', 'JavaScript', 'HTML5 & CSS3',
+                'Responsive Design'
+            ],
+            projects: [{
+                id: 'p1',
+                name: 'Ứng dụng đặt cà phê',
+                desc: 'Thiết kế và xây dựng app đặt hàng với giao diện tối giản, thanh toán nhanh.',
+                link: 'https://example.com/coffee-app',
+                image: 'https://picsum.photos/seed/coffee/400/300'
+            }, {
+                id: 'p2',
+                name: 'Trang quản lý công việc',
+                desc: 'Dashboard theo dõi tiến độ công việc theo phong cách Kanban, tích hợp đồng bộ.',
+                link: 'https://example.com/taskboard',
+                image: 'https://picsum.photos/seed/task/400/300'
+            }, {
+                id: 'p3',
+                name: 'Portfolio cá nhân',
+                desc: 'Thiết kế portfolio với hiệu ứng parallax và màu sắc pastel, tối ưu UX.',
+                link: 'https://example.com/portfolio',
+                image: 'https://picsum.photos/seed/portfolio/400/300'
+            }, {
+                id: 'p4',
+                name: 'E-commerce thời trang',
+                desc: 'Trang bán hàng với bộ lọc sản phẩm, giỏ hàng và thanh toán trực tuyến.',
+                link: 'https://example.com/fashion',
+                image: 'https://picsum.photos/seed/fashion/400/300'
+            }],
+            assignments: [{
+                id: 'a1',
+                name: 'Phân tích UX của ứng dụng di động',
+                desc: 'Nghiên cứu và đưa ra giải pháp cải thiện trải nghiệm người dùng.',
+                fileName: 'ux_report.pdf',
+                fileData: '' // không có file thật, chỉ hiển thị tên
+            }, {
+                id: 'a2',
+                name: 'Thiết kế hệ thống màu sắc',
+                desc: 'Xây dựng bảng màu chủ đạo và các biến thể cho dự án thương hiệu.',
+                fileName: 'color_palette.fig',
+                fileData: ''
+            }, {
+                id: 'a3',
+                name: 'Tối ưu hiệu năng website',
+                desc: 'Phân tích và cải thiện tốc độ tải trang, đề xuất kỹ thuật lazy-load.',
+                fileName: 'performance_audit.docx',
+                fileData: ''
+            }, {
+                id: 'a4',
+                name: 'Thiết kế giao diện dashboard',
+                desc: 'Tạo bố cục trực quan cho trang quản trị với các biểu đồ dữ liệu.',
+                fileName: 'dashboard_ui.sketch',
+                fileData: ''
+            }]
         };
 
-        // ---------- UTILITY ----------
-        function generateId() {
-            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        function showToast(message, type = 'info', duration = 3000) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            const icons = {
-                success: 'fa-regular fa-circle-check',
-                error: 'fa-regular fa-circle-xmark',
-                info: 'fa-regular fa-circle-info',
-            };
-            toast.innerHTML = `<i class="${icons[type] || icons.info} text-[#f4a7bb]"></i> <span>${message}</span>`;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.add('show'));
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 350);
-            }, duration);
-        }
-
-        // ---------- DATA LAYER ----------
-        function getData(key) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : null;
-            } catch { return null; }
-        }
-
-        function setData(key, value) {
-            localStorage.setItem(key, JSON.stringify(value));
-        }
-
-        // ---------- PROFILE ----------
-        let profile = getData(STORAGE.PROFILE) || {
-            name: 'Nguyễn Thị Ánh',
-            title: 'Nhà thiết kế UI/UX',
-            bio: 'Tôi yêu thích tạo ra những trải nghiệm đẹp và ý nghĩa. Là một người theo đuổi sự tối giản và tinh tế.',
-            avatar: ''
-        };
-
-        function renderProfile() {
-            document.getElementById('profileNameDisplay').textContent = profile.name || 'Tên của bạn';
-            document.getElementById('profileTitleDisplay').textContent = profile.title || 'Vai trò của bạn';
-            document.getElementById('profileBioDisplay').textContent = profile.bio || '';
-            const avatar = document.getElementById('avatarPreview');
-            if (profile.avatar) {
-                avatar.src = profile.avatar;
-            } else {
-                avatar.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(profile.name || 'User') +
-                    '&background=f4a7bb&color=fff&size=140&font-size=0.5';
-            }
-            // Fill form
-            document.getElementById('profileName').value = profile.name || '';
-            document.getElementById('profileTitle').value = profile.title || '';
-            document.getElementById('profileBio').value = profile.bio || '';
-        }
-
-        function saveProfile(data) {
-            profile = { ...profile, ...data };
-            setData(STORAGE.PROFILE, profile);
-            renderProfile();
-            showToast('✅ Hồ sơ đã cập nhật!', 'success');
-        }
-
-        // ---------- SKILLS ----------
-        let skills = getData(STORAGE.SKILLS) || [];
-
+        // ---------- RENDER FUNCTIONS ----------
         function renderSkills() {
             const container = document.getElementById('skillsContainer');
-            if (skills.length === 0) {
-                container.innerHTML =
-                    `<span class="text-[#b07a85] text-sm">Chưa có kỹ năng nào. Hãy thêm nhé!</span>`;
-                return;
-            }
-            container.innerHTML = skills.map(s =>
-                `<span class="skill-tag">
-                        ${escapeHtml(s)}
-                        <span class="remove-skill" onclick="removeSkill('${escapeHtml(s)}')">
-                            <i class="fa-regular fa-circle-xmark"></i>
-                        </span>
-                    </span>`
+            container.innerHTML = sampleData.skills.map((skill, idx) =>
+                `<span class="skill-tag" style="transition-delay: ${idx * 60}ms">${escapeHtml(skill)}</span>`
             ).join('');
         }
 
-        function addSkill(skill) {
-            if (!skill.trim()) return;
-            if (skills.includes(skill.trim())) {
-                showToast('Kỹ năng này đã có rồi!', 'error');
-                return;
-            }
-            skills.push(skill.trim());
-            setData(STORAGE.SKILLS, skills);
-            renderSkills();
-            showToast('✅ Đã thêm kỹ năng!', 'success');
-        }
-
-        function removeSkill(skill) {
-            skills = skills.filter(s => s !== skill);
-            setData(STORAGE.SKILLS, skills);
-            renderSkills();
-            showToast('Đã xóa kỹ năng.', 'info');
-        }
-
-        // ---------- PROJECTS ----------
-        let projects = getData(STORAGE.PROJECTS) || [];
-
         function renderProjects() {
             const container = document.getElementById('projectsContainer');
-            if (projects.length === 0) {
-                container.innerHTML =
-                    `<div class="col-span-full text-center text-[#b07a85] py-8">Chưa có dự án nào.</div>`;
-                return;
-            }
-            container.innerHTML = projects.map(p => `
-                    <div class="card-item p-4 flex flex-col">
-                        ${p.image ? `<img src="${p.image}" class="w-full h-44 object-cover rounded-2xl mb-3" alt="${escapeHtml(p.name)}" />` :
-                    `<div class="w-full h-44 bg-gradient-to-br from-[#fce4e8] to-[#f9d6de] rounded-2xl mb-3 flex items-center justify-center text-[#b07a85]"><i class="fa-regular fa-image text-4xl"></i></div>`}
+            container.innerHTML = sampleData.projects.map((p, idx) =>
+                `
+                    <div class="card-item p-4 flex flex-col" style="transition-delay: ${idx * 100}ms">
+                        <img src="${p.image}" class="w-full h-44 object-cover rounded-2xl mb-3" alt="${escapeHtml(p.name)}" loading="lazy" />
                         <h4 class="font-bold text-[#4a2e32] text-lg">${escapeHtml(p.name)}</h4>
-                        <p class="text-sm text-[#6b4b4f] flex-1 mt-1">${escapeHtml(p.desc || '')}</p>
+                        <p class="text-sm text-[#6b4b4f] flex-1 mt-1">${escapeHtml(p.desc)}</p>
                         ${p.link ? `<a href="${p.link}" target="_blank" class="text-[#f4a7bb] text-sm font-medium hover:underline mt-2 inline-flex items-center gap-1"><i class="fa-regular fa-arrow-up-right-from-square"></i> Xem dự án</a>` : ''}
-                        <div class="flex gap-3 mt-3 pt-3 border-t border-[#f0d6dc]">
-                            <button onclick="editProject('${p.id}')" class="text-[#b07a85] hover:text-[#f4a7bb] transition text-sm font-medium"><i class="fa-regular fa-pen-to-square mr-1"></i>Sửa</button>
-                            <button onclick="deleteProject('${p.id}')" class="text-[#b07a85] hover:text-[#e68484] transition text-sm font-medium"><i class="fa-regular fa-trash-can mr-1"></i>Xóa</button>
-                        </div>
                     </div>
-                `).join('');
+                `
+            ).join('');
         }
-
-        function saveProject(project) {
-            const idx = projects.findIndex(p => p.id === project.id);
-            if (idx > -1) {
-                projects[idx] = project;
-            } else {
-                projects.push(project);
-            }
-            setData(STORAGE.PROJECTS, projects);
-            renderProjects();
-            showToast('✅ Dự án đã được lưu!', 'success');
-        }
-
-        function deleteProject(id) {
-            if (!confirm('Bạn có chắc muốn xóa dự án này?')) return;
-            projects = projects.filter(p => p.id !== id);
-            setData(STORAGE.PROJECTS, projects);
-            renderProjects();
-            showToast('Đã xóa dự án.', 'info');
-        }
-
-        function editProject(id) {
-            const p = projects.find(proj => proj.id === id);
-            if (!p) return;
-            document.getElementById('editProjectId').value = p.id;
-            document.getElementById('projectName').value = p.name;
-            document.getElementById('projectDesc').value = p.desc || '';
-            document.getElementById('projectLink').value = p.link || '';
-            const preview = document.getElementById('projectImagePreview');
-            if (p.image) {
-                preview.src = p.image;
-                preview.classList.remove('hidden');
-            } else {
-                preview.classList.add('hidden');
-                preview.src = '';
-            }
-            document.getElementById('projectModalTitle').innerHTML =
-                `<i class="fa-regular fa-pen-to-square text-[#f4a7bb] mr-2"></i> Sửa dự án`;
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        function openAddProjectModal() {
-            document.getElementById('editProjectId').value = '';
-            document.getElementById('projectName').value = '';
-            document.getElementById('projectDesc').value = '';
-            document.getElementById('projectLink').value = '';
-            document.getElementById('projectImagePreview').classList.add('hidden');
-            document.getElementById('projectImagePreview').src = '';
-            document.getElementById('projectModalTitle').innerHTML =
-                `<i class="fa-regular fa-folder-open text-[#f4a7bb] mr-2"></i> Thêm dự án mới`;
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        function closeProjectModal() {
-            document.getElementById('projectModal').classList.add('hidden');
-        }
-
-        // ---------- ASSIGNMENTS ----------
-        let assignments = getData(STORAGE.ASSIGNMENTS) || [];
 
         function renderAssignments() {
             const container = document.getElementById('assignmentsContainer');
-            if (assignments.length === 0) {
-                container.innerHTML =
-                    `<div class="text-center text-[#b07a85] py-8">Chưa có bài tập nào.</div>`;
-                return;
-            }
-            container.innerHTML = assignments.map(a => `
-                    <div class="card-item p-4 flex flex-wrap items-center justify-between gap-3">
+            container.innerHTML = sampleData.assignments.map((a, idx) =>
+                `
+                    <div class="card-item p-4 flex flex-wrap items-center justify-between gap-3" style="transition-delay: ${idx * 120}ms">
                         <div class="flex items-center gap-4">
                             <i class="fa-regular fa-file-pdf text-2xl text-[#f4a7bb]"></i>
                             <div>
@@ -740,256 +363,54 @@
                                 ${a.fileName ? `<p class="text-xs text-[#b07a85]"><i class="fa-regular fa-paperclip mr-1"></i>${escapeHtml(a.fileName)}</p>` : ''}
                             </div>
                         </div>
-                        <div class="flex gap-2">
-                            ${a.fileData ? `<button onclick="downloadAssignment('${a.id}')" class="text-[#b07a85] hover:text-[#f4a7bb] transition px-2 py-1 rounded-full hover:bg-[#fce4e8]"><i class="fa-regular fa-download"></i></button>` : ''}
-                            <button onclick="editAssignment('${a.id}')" class="text-[#b07a85] hover:text-[#f4a7bb] transition px-2 py-1 rounded-full hover:bg-[#fce4e8]"><i class="fa-regular fa-pen-to-square"></i></button>
-                            <button onclick="deleteAssignment('${a.id}')" class="text-[#b07a85] hover:text-[#e68484] transition px-2 py-1 rounded-full hover:bg-[#fce4e8]"><i class="fa-regular fa-trash-can"></i></button>
-                        </div>
+                        ${a.fileData ? `<button onclick="alert('Tải file: ${escapeHtml(a.fileName)}')" class="text-[#b07a85] hover:text-[#f4a7bb] transition px-3 py-1 rounded-full hover:bg-[#fce4e8]"><i class="fa-regular fa-download"></i></button>` : ''}
                     </div>
-                `).join('');
+                `
+            ).join('');
         }
 
-        function saveAssignment(assignment) {
-            const idx = assignments.findIndex(a => a.id === assignment.id);
-            if (idx > -1) {
-                assignments[idx] = assignment;
-            } else {
-                assignments.push(assignment);
-            }
-            setData(STORAGE.ASSIGNMENTS, assignments);
-            renderAssignments();
-            showToast('✅ Bài tập đã được lưu!', 'success');
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
 
-        function deleteAssignment(id) {
-            if (!confirm('Bạn có chắc muốn xóa bài tập này?')) return;
-            assignments = assignments.filter(a => a.id !== id);
-            setData(STORAGE.ASSIGNMENTS, assignments);
-            renderAssignments();
-            showToast('Đã xóa bài tập.', 'info');
-        }
-
-        function editAssignment(id) {
-            const a = assignments.find(item => item.id === id);
-            if (!a) return;
-            document.getElementById('editAssignmentId').value = a.id;
-            document.getElementById('assignmentName').value = a.name;
-            document.getElementById('assignmentDesc').value = a.desc || '';
-            document.getElementById('assignmentFileName').textContent = a.fileName ? `File hiện tại: ${a.fileName}` : '';
-            document.getElementById('assignmentFileInput').value = '';
-            document.getElementById('assignmentModalTitle').innerHTML =
-                `<i class="fa-regular fa-pen-to-square text-[#f4a7bb] mr-2"></i> Sửa bài tập`;
-            document.getElementById('assignmentModal').classList.remove('hidden');
-        }
-
-        function openAddAssignmentModal() {
-            document.getElementById('editAssignmentId').value = '';
-            document.getElementById('assignmentName').value = '';
-            document.getElementById('assignmentDesc').value = '';
-            document.getElementById('assignmentFileName').textContent = '';
-            document.getElementById('assignmentFileInput').value = '';
-            document.getElementById('assignmentModalTitle').innerHTML =
-                `<i class="fa-regular fa-file-lines text-[#f4a7bb] mr-2"></i> Thêm bài tập mới`;
-            document.getElementById('assignmentModal').classList.remove('hidden');
-        }
-
-        function closeAssignmentModal() {
-            document.getElementById('assignmentModal').classList.add('hidden');
-        }
-
-        function downloadAssignment(id) {
-            const a = assignments.find(item => item.id === id);
-            if (a && a.fileData) {
-                const link = document.createElement('a');
-                link.href = a.fileData;
-                link.download = a.fileName || 'download';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-            } else {
-                showToast('Không có file để tải.', 'error');
-            }
-        }
-
-        // ---------- FADE-IN OBSERVER ----------
-        function observeFadeSections() {
+        // ---------- INTERSECTION OBSERVER (FADE + POP-UP) ----------
+        function observeElements() {
+            // Quan sát các section chính
             const sections = document.querySelectorAll('.fade-section');
-            const observer = new IntersectionObserver((entries) => {
+            const sectionObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
                     }
                 });
             }, { threshold: 0.15 });
-            sections.forEach(section => observer.observe(section));
+            sections.forEach(section => sectionObserver.observe(section));
+
+            // Quan sát các card item (dự án, bài tập) và skill tags
+            const items = document.querySelectorAll('.card-item, .skill-tag');
+            const itemObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+            items.forEach(item => itemObserver.observe(item));
         }
 
         // ---------- INIT ----------
         function init() {
-            // Profile
-            renderProfile();
-            document.getElementById('profileForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const name = document.getElementById('profileName').value.trim();
-                const title = document.getElementById('profileTitle').value.trim();
-                const bio = document.getElementById('profileBio').value.trim();
-                if (!name || !title) {
-                    showToast('Vui lòng nhập họ tên và nghề nghiệp.', 'error');
-                    return;
-                }
-                saveProfile({ name, title, bio });
-                document.getElementById('profileModal').classList.add('hidden');
-            });
-
-            // Avatar upload
-            document.getElementById('avatarInput').addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    profile.avatar = ev.target.result;
-                    setData(STORAGE.PROFILE, profile);
-                    renderProfile();
-                    showToast('✅ Ảnh đại diện đã cập nhật!', 'success');
-                };
-                reader.readAsDataURL(file);
-            });
-
-            // Profile modal
-            document.getElementById('btnEditProfile').addEventListener('click', function () {
-                document.getElementById('profileName').value = profile.name || '';
-                document.getElementById('profileTitle').value = profile.title || '';
-                document.getElementById('profileBio').value = profile.bio || '';
-                document.getElementById('profileModal').classList.remove('hidden');
-            });
-            document.getElementById('btnCloseProfileModal').addEventListener('click', function () {
-                document.getElementById('profileModal').classList.add('hidden');
-            });
-            document.getElementById('profileModal').addEventListener('click', function (e) {
-                if (e.target === this) this.classList.add('hidden');
-            });
-
-            // Skills
             renderSkills();
-            document.getElementById('btnAddSkill').addEventListener('click', function () {
-                document.getElementById('skillModal').classList.remove('hidden');
-                document.getElementById('skillInput').value = '';
-                document.getElementById('skillInput').focus();
-            });
-            document.getElementById('btnCloseSkillModal').addEventListener('click', function () {
-                document.getElementById('skillModal').classList.add('hidden');
-            });
-            document.getElementById('skillForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const val = document.getElementById('skillInput').value.trim();
-                if (val) {
-                    addSkill(val);
-                    document.getElementById('skillModal').classList.add('hidden');
-                }
-            });
-            document.getElementById('skillModal').addEventListener('click', function (e) {
-                if (e.target === this) this.classList.add('hidden');
-            });
-
-            // Projects
             renderProjects();
-            document.getElementById('btnAddProject').addEventListener('click', openAddProjectModal);
-            document.getElementById('btnCloseProjectModal').addEventListener('click', closeProjectModal);
-            document.getElementById('projectModal').addEventListener('click', function (e) {
-                if (e.target === this) closeProjectModal();
-            });
-
-            document.getElementById('projectForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const id = document.getElementById('editProjectId').value || generateId();
-                const name = document.getElementById('projectName').value.trim();
-                const desc = document.getElementById('projectDesc').value.trim();
-                const link = document.getElementById('projectLink').value.trim();
-                const fileInput = document.getElementById('projectImageInput');
-                let image = document.getElementById('projectImagePreview').src || '';
-
-                if (!name) {
-                    showToast('Vui lòng nhập tên dự án.', 'error');
-                    return;
-                }
-
-                if (fileInput.files && fileInput.files[0]) {
-                    const reader = new FileReader();
-                    reader.onload = function (ev) {
-                        saveProject({ id, name, desc, link, image: ev.target.result });
-                        closeProjectModal();
-                    };
-                    reader.readAsDataURL(fileInput.files[0]);
-                } else {
-                    const existing = projects.find(p => p.id === id);
-                    if (existing && !image) {
-                        image = existing.image || '';
-                    }
-                    saveProject({ id, name, desc, link, image });
-                    closeProjectModal();
-                }
-            });
-
-            document.getElementById('projectImageInput').addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    const img = document.getElementById('projectImagePreview');
-                    img.src = ev.target.result;
-                    img.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            });
-
-            // Assignments
             renderAssignments();
-            document.getElementById('btnAddAssignment').addEventListener('click', openAddAssignmentModal);
-            document.getElementById('btnCloseAssignmentModal').addEventListener('click', closeAssignmentModal);
-            document.getElementById('assignmentModal').addEventListener('click', function (e) {
-                if (e.target === this) closeAssignmentModal();
-            });
 
-            document.getElementById('assignmentForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const id = document.getElementById('editAssignmentId').value || generateId();
-                const name = document.getElementById('assignmentName').value.trim();
-                const desc = document.getElementById('assignmentDesc').value.trim();
-                const fileInput = document.getElementById('assignmentFileInput');
-                let fileData = '';
-                let fileName = '';
+            // Kích hoạt observer sau khi render
+            setTimeout(observeElements, 100);
 
-                if (!name) {
-                    showToast('Vui lòng nhập tên bài tập.', 'error');
-                    return;
-                }
-
-                if (fileInput.files && fileInput.files[0]) {
-                    const file = fileInput.files[0];
-                    fileName = file.name;
-                    const reader = new FileReader();
-                    reader.onload = function (ev) {
-                        saveAssignment({ id, name, desc, fileData: ev.target.result, fileName });
-                        closeAssignmentModal();
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    const existing = assignments.find(a => a.id === id);
-                    if (existing) {
-                        fileData = existing.fileData || '';
-                        fileName = existing.fileName || '';
-                    }
-                    saveAssignment({ id, name, desc, fileData, fileName });
-                    closeAssignmentModal();
-                }
-            });
-
-            // Fade-in observer
-            observeFadeSections();
-
-            // Smooth scroll cho các link điều hướng (đã có scroll-behavior: smooth)
-            // Thêm highlight active khi cuộn (tùy chọn)
-            console.log('🌸 PastelFolio ready!');
+            // Thêm smooth scroll cho các link (đã có scroll-behavior: smooth)
+            console.log('🌸 PastelFolio với pop-up effect đã sẵn sàng!');
         }
 
         document.addEventListener('DOMContentLoaded', init);
