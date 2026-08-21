@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Pastel</title>
+    <title>VNU · Công nghệ Thông tin</title>
 
-    <!-- Google Font: Quicksand -->
+    <!-- Google Font: Inter (hiện đại, công nghệ) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
         rel="stylesheet" />
 
     <!-- TailwindCSS via CDN -->
@@ -21,29 +22,31 @@
     <style>
         /* ========== CUSTOM STYLES ========== */
         * {
-            font-family: 'Quicksand', sans-serif;
+            font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background: #fdf6f0;
-            color: #3d3d3d;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 50%, #dcebf7 100%);
+            color: #1a2a3a;
+            min-height: 100vh;
         }
 
-        /* Navbar cố định trong suốt */
+        /* Navbar - trong suốt, công nghệ */
         .navbar {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-            border-bottom: 1px solid rgba(255, 215, 215, 0.25);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(52, 152, 219, 0.15);
+            box-shadow: 0 4px 30px rgba(52, 152, 219, 0.06);
         }
 
         .nav-link {
             font-weight: 500;
-            color: #6b6b6b;
+            color: #3a5a7a;
             transition: 0.25s;
             position: relative;
+            font-size: 0.95rem;
         }
 
         .nav-link::after {
@@ -53,71 +56,84 @@
             left: 0;
             width: 0;
             height: 2.5px;
-            background: #f4a7bb;
+            background: #2e86de;
             border-radius: 4px;
             transition: 0.3s;
         }
 
         .nav-link:hover {
-            color: #2d2d2d;
+            color: #1a3a5a;
         }
 
         .nav-link:hover::after {
             width: 100%;
         }
 
+        /* Badge VNU */
+        .vnu-badge {
+            background: linear-gradient(135deg, #2e86de, #1a6ab8);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section title */
         .section-title {
             font-weight: 700;
-            color: #4a4a4a;
+            color: #1a3a5a;
             letter-spacing: -0.02em;
         }
 
-        .section-title span {
-            background: linear-gradient(135deg, #f9c5d1, #f4a7bb);
-            padding: 0 16px;
+        .section-title .highlight {
+            background: linear-gradient(135deg, #2e86de, #4a9fe5);
+            padding: 0 18px;
             border-radius: 40px;
             display: inline-block;
             color: #fff;
             font-weight: 600;
+            box-shadow: 0 4px 16px rgba(46, 134, 222, 0.2);
         }
 
-        /* Card dự án / bài tập với hiệu ứng pop-up */
-        .card-item {
-            background: #ffffffdd;
+        /* Card công nghệ */
+        .card-tech {
+            background: #ffffffec;
             backdrop-filter: blur(4px);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 220, 220, 0.3);
-            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 8px 24px rgba(244, 167, 187, 0.06);
+            border-radius: 20px;
+            border: 1px solid rgba(46, 134, 222, 0.08);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 20px rgba(46, 134, 222, 0.04);
             opacity: 0;
-            transform: translateY(30px) scale(0.92);
+            transform: translateY(35px) scale(0.94);
             transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .card-item.visible {
+        .card-tech.visible {
             opacity: 1;
             transform: translateY(0) scale(1);
         }
 
-        .card-item:hover {
+        .card-tech:hover {
             transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 16px 40px rgba(244, 167, 187, 0.2);
-            border-color: #f9c5d1;
+            box-shadow: 0 16px 48px rgba(46, 134, 222, 0.12);
+            border-color: rgba(46, 134, 222, 0.2);
         }
 
-        /* Kỹ năng tags */
+        /* Skill tags */
         .skill-tag {
-            background: #fce4e8;
-            color: #6b4b4f;
+            background: rgba(46, 134, 222, 0.08);
+            color: #1a5a8a;
             padding: 6px 20px;
             border-radius: 40px;
             font-weight: 500;
-            font-size: 0.9rem;
-            border: 1px solid transparent;
+            font-size: 0.85rem;
+            border: 1px solid rgba(46, 134, 222, 0.1);
             opacity: 0;
-            transform: translateY(20px) scale(0.9);
-            transition: opacity 0.5s ease, transform 0.5s ease, background 0.2s;
+            transform: translateY(20px) scale(0.92);
+            transition: opacity 0.5s ease, transform 0.5s ease;
         }
 
         .skill-tag.visible {
@@ -126,27 +142,27 @@
         }
 
         .skill-tag:hover {
-            background: #f9c5d1;
-            border-color: #f4a7bb;
+            background: rgba(46, 134, 222, 0.15);
+            border-color: rgba(46, 134, 222, 0.3);
         }
 
         /* Avatar */
-        .avatar {
+        .avatar-tech {
             width: 140px;
             height: 140px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid #fce4e8;
+            border: 4px solid rgba(46, 134, 222, 0.2);
             transition: 0.3s;
-            box-shadow: 0 8px 24px rgba(244, 167, 187, 0.15);
+            box-shadow: 0 8px 32px rgba(46, 134, 222, 0.08);
         }
 
-        .avatar:hover {
-            border-color: #f4a7bb;
+        .avatar-tech:hover {
+            border-color: #2e86de;
             transform: scale(1.02);
         }
 
-        /* Hiệu ứng fade-in cho section */
+        /* Fade section */
         .fade-section {
             opacity: 0;
             transform: translateY(30px);
@@ -159,9 +175,27 @@
             transform: translateY(0);
         }
 
+        /* Scrollbar mỏng */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e8f0f8;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7ab3e6;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2e86de;
+        }
+
         /* Responsive */
         @media (max-width: 640px) {
-            .avatar {
+            .avatar-tech {
                 width: 100px;
                 height: 100px;
             }
@@ -174,9 +208,13 @@
     <!-- ========== HEADER / NAVBAR ========== -->
     <header class="navbar fixed top-0 left-0 w-full z-50 py-3 px-4 sm:px-8">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
-            <a href="#" class="text-2xl font-bold text-[#6b4b4f] tracking-tight">
-                <i class="fa-regular fa-star text-[#f4a7bb] mr-2"></i> PastelFolio
-            </a>
+            <div class="flex items-center gap-3">
+                <div class="text-2xl font-bold text-[#1a5a8a] tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-[#2e86de]"></i>
+                    <span>VNU</span>
+                    <span class="text-sm font-normal text-[#4a7a9a]">| Công nghệ</span>
+                </div>
+            </div>
             <nav class="flex gap-4 sm:gap-8 text-sm sm:text-base">
                 <a href="#hero" class="nav-link">Giới thiệu</a>
                 <a href="#skills" class="nav-link">Kỹ năng</a>
@@ -193,25 +231,38 @@
         <!-- SECTION: HERO (GIỚI THIỆU)                                 -->
         <!-- ========================================================= -->
         <section id="hero" class="fade-section scroll-mt-24">
-            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div
+                class="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-white/50 backdrop-blur-sm rounded-3xl p-6 md:p-10 border border-white/30 shadow-sm">
                 <!-- Avatar -->
                 <div class="flex-shrink-0">
-                    <img id="avatarPreview"
-                        src="https://ui-avatars.com/api/?name=Minh+Anh&background=f4a7bb&color=fff&size=140&font-size=0.5"
-                        alt="Avatar" class="avatar" />
+                    <img src="https://ui-avatars.com/api/?name=Nguyễn+Minh+Tuấn&background=2e86de&color=fff&size=140&font-size=0.5"
+                        alt="Avatar" class="avatar-tech" />
                 </div>
                 <!-- Thông tin -->
                 <div class="flex-1 text-center md:text-left">
-                    <h1 class="text-4xl sm:text-5xl font-bold text-[#4a2e32] leading-tight">
-                        Minh Anh Nguyễn
-                    </h1>
-                    <p class="text-xl text-[#6b4b4f] font-medium mt-2">
-                        Nhà thiết kế UI/UX &amp; Front-end
+                    <div class="flex flex-wrap items-center gap-3 mb-2 justify-center md:justify-start">
+                        <h1 class="text-3xl sm:text-5xl font-bold text-[#1a3a5a] leading-tight">
+                            Nguyễn Minh Tuấn
+                        </h1>
+                        <span class="vnu-badge"><i class="fa-regular fa-graduation-cap mr-1"></i> K65 - CNTT</span>
+                    </div>
+                    <p class="text-xl text-[#3a6a8a] font-medium mt-1">
+                        Kỹ sư Phần mềm · Đại học Công nghệ - VNU
                     </p>
-                    <p class="text-[#5a4a4d] mt-4 max-w-lg leading-relaxed">
-                        Tôi đam mê tạo ra những trải nghiệm sống động, tối giản và tinh tế.
-                        Hiện tại tôi tập trung vào thiết kế giao diện và phát triển web.
+                    <p class="text-[#4a6a7a] mt-4 max-w-lg leading-relaxed">
+                        Đam mê phát triển các giải pháp công nghệ bền vững, tập trung vào kiến trúc phần mềm
+                        và tối ưu hiệu năng. Yêu thích học hỏi và ứng dụng công nghệ mới vào thực tế.
                     </p>
+                    <div class="flex flex-wrap gap-4 mt-5 justify-center md:justify-start">
+                        <span
+                            class="inline-flex items-center gap-2 text-sm text-[#2e86de] bg-white/60 px-4 py-2 rounded-full shadow-sm">
+                            <i class="fa-regular fa-envelope"></i> tuan.nm@vnu.edu.vn
+                        </span>
+                        <span
+                            class="inline-flex items-center gap-2 text-sm text-[#2e86de] bg-white/60 px-4 py-2 rounded-full shadow-sm">
+                            <i class="fa-brands fa-github"></i> github.com/tuanvnu
+                        </span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -221,10 +272,10 @@
         <!-- ========================================================= -->
         <section id="skills" class="fade-section scroll-mt-24">
             <h2 class="section-title text-3xl sm:text-4xl mb-6">
-                <span>Kỹ năng</span>
+                <span class="highlight">Kỹ năng chuyên môn</span>
             </h2>
             <div id="skillsContainer" class="flex flex-wrap gap-3">
-                <!-- Sẽ được render bằng JS -->
+                <!-- Rendered by JS -->
             </div>
         </section>
 
@@ -233,10 +284,10 @@
         <!-- ========================================================= -->
         <section id="projects" class="fade-section scroll-mt-24">
             <h2 class="section-title text-3xl sm:text-4xl mb-6">
-                <span>Dự án</span>
+                <span class="highlight">Dự án tiêu biểu</span>
             </h2>
             <div id="projectsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Sẽ được render bằng JS -->
+                <!-- Rendered by JS -->
             </div>
         </section>
 
@@ -245,19 +296,23 @@
         <!-- ========================================================= -->
         <section id="assignments" class="fade-section scroll-mt-24">
             <h2 class="section-title text-3xl sm:text-4xl mb-6">
-                <span>Bài tập</span>
+                <span class="highlight">Bài tập &amp; Đồ án</span>
             </h2>
             <div id="assignmentsContainer" class="space-y-4">
-                <!-- Sẽ được render bằng JS -->
+                <!-- Rendered by JS -->
             </div>
         </section>
 
     </main>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="border-t border-[#f0d6dc] bg-white/50 mt-12 py-6 text-center text-sm text-[#b07a85]">
-        <div class="max-w-6xl mx-auto px-4">
-            © 2026 PastelFolio · Dữ liệu mẫu tham khảo
+    <footer class="border-t border-[#2e86de]/10 bg-white/40 mt-12 py-6 text-center text-sm text-[#4a7a9a]">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-center gap-4">
+            <span>© 2026 Đại học Công nghệ - VNU</span>
+            <span class="w-px h-4 bg-[#2e86de]/20 hidden sm:block"></span>
+            <span><i class="fa-regular fa-code mr-1"></i> Khoa Công nghệ Thông tin</span>
+            <span class="w-px h-4 bg-[#2e86de]/20 hidden sm:block"></span>
+            <span><i class="fa-regular fa-heart text-[#2e86de]"></i> Bản mẫu tham khảo</span>
         </div>
     </footer>
 
@@ -267,63 +322,90 @@
     <script>
         /**
          * ============================================================
-         *  PASTEL PORTFOLIO — Single Page với Pop-up & Dữ liệu mẫu
+         *  VNU TECH PORTFOLIO — Pop-up 2 chiều, phong cách công nghệ
          * ============================================================
          */
 
         // ---------- DỮ LIỆU MẪU ----------
         const sampleData = {
-            skills: ['Figma', 'Adobe XD', 'React', 'Tailwind CSS', 'UI/UX Design', 'JavaScript', 'HTML5 & CSS3',
-                'Responsive Design'
+            skills: [
+                'JavaScript (ES6+)', 'TypeScript', 'React.js', 'Next.js',
+                'Node.js', 'Python', 'Java', 'Spring Boot',
+                'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB',
+                'AWS', 'Git & CI/CD', 'RESTful API', 'Microservices'
             ],
             projects: [{
                 id: 'p1',
-                name: 'Ứng dụng đặt cà phê',
-                desc: 'Thiết kế và xây dựng app đặt hàng với giao diện tối giản, thanh toán nhanh.',
-                link: 'https://example.com/coffee-app',
-                image: 'https://picsum.photos/seed/coffee/400/300'
+                name: 'Hệ thống quản lý học tập (LMS)',
+                desc: 'Nền tảng học tập trực tuyến với tính năng quản lý khóa học, bài giảng và đánh giá.',
+                link: 'https://example.com/lms',
+                image: 'https://picsum.photos/seed/lms/400/300'
             }, {
                 id: 'p2',
-                name: 'Trang quản lý công việc',
-                desc: 'Dashboard theo dõi tiến độ công việc theo phong cách Kanban, tích hợp đồng bộ.',
-                link: 'https://example.com/taskboard',
-                image: 'https://picsum.photos/seed/task/400/300'
+                name: 'Phân tích dữ liệu y tế',
+                desc: 'Ứng dụng ML dự đoán nguy cơ bệnh tim mạch dựa trên dữ liệu lâm sàng.',
+                link: 'https://example.com/health',
+                image: 'https://picsum.photos/seed/health/400/300'
             }, {
                 id: 'p3',
-                name: 'Portfolio cá nhân',
-                desc: 'Thiết kế portfolio với hiệu ứng parallax và màu sắc pastel, tối ưu UX.',
-                link: 'https://example.com/portfolio',
-                image: 'https://picsum.photos/seed/portfolio/400/300'
+                name: 'Blockchain xác thực văn bằng',
+                desc: 'Hệ thống lưu trữ và xác minh văn bằng số trên nền tảng blockchain.',
+                link: 'https://example.com/blockchain',
+                image: 'https://picsum.photos/seed/blockchain/400/300'
             }, {
                 id: 'p4',
-                name: 'E-commerce thời trang',
-                desc: 'Trang bán hàng với bộ lọc sản phẩm, giỏ hàng và thanh toán trực tuyến.',
-                link: 'https://example.com/fashion',
-                image: 'https://picsum.photos/seed/fashion/400/300'
+                name: 'Chatbot hỗ trợ sinh viên',
+                desc: 'Trợ lý ảo AI tư vấn tuyển sinh, lịch học và hoạt động sinh viên.',
+                link: 'https://example.com/chatbot',
+                image: 'https://picsum.photos/seed/chatbot/400/300'
+            }, {
+                id: 'p5',
+                name: 'Hệ thống IoT giám sát môi trường',
+                desc: 'Giải pháp thu thập và phân tích dữ liệu từ cảm biến môi trường trong trường học.',
+                link: 'https://example.com/iot',
+                image: 'https://picsum.photos/seed/iot/400/300'
+            }, {
+                id: 'p6',
+                name: 'Cổng thông tin nghiên cứu khoa học',
+                desc: 'Nền tảng kết nối các nhà nghiên cứu, quản lý đề tài và công bố khoa học.',
+                link: 'https://example.com/research',
+                image: 'https://picsum.photos/seed/research/400/300'
             }],
             assignments: [{
                 id: 'a1',
-                name: 'Phân tích UX của ứng dụng di động',
-                desc: 'Nghiên cứu và đưa ra giải pháp cải thiện trải nghiệm người dùng.',
-                fileName: 'ux_report.pdf',
-                fileData: '' // không có file thật, chỉ hiển thị tên
+                name: 'Thiết kế cơ sở dữ liệu cho hệ thống đào tạo',
+                desc: 'Mô hình ER và triển khai cơ sở dữ liệu phân tán cho hệ thống quản lý đào tạo.',
+                fileName: 'database_design.pdf',
+                fileData: ''
             }, {
                 id: 'a2',
-                name: 'Thiết kế hệ thống màu sắc',
-                desc: 'Xây dựng bảng màu chủ đạo và các biến thể cho dự án thương hiệu.',
-                fileName: 'color_palette.fig',
+                name: 'Xây dựng microservice với Spring Boot',
+                desc: 'Tạo một hệ thống gồm 3 microservice: authentication, order, notification.',
+                fileName: 'microservice_demo.zip',
                 fileData: ''
             }, {
                 id: 'a3',
-                name: 'Tối ưu hiệu năng website',
-                desc: 'Phân tích và cải thiện tốc độ tải trang, đề xuất kỹ thuật lazy-load.',
-                fileName: 'performance_audit.docx',
+                name: 'Phân tích và thiết kế thuật toán',
+                desc: 'Giải các bài toán NP-Hard bằng thuật toán heuristic và meta-heuristic.',
+                fileName: 'algorithm_analysis.pdf',
                 fileData: ''
             }, {
                 id: 'a4',
-                name: 'Thiết kế giao diện dashboard',
-                desc: 'Tạo bố cục trực quan cho trang quản trị với các biểu đồ dữ liệu.',
-                fileName: 'dashboard_ui.sketch',
+                name: 'Ứng dụng React Native cho sinh viên',
+                desc: 'Xây dựng ứng dụng di động tra cứu lịch học, điểm số và thông báo.',
+                fileName: 'student_app.apk',
+                fileData: ''
+            }, {
+                id: 'a5',
+                name: 'Báo cáo DevOps & CI/CD',
+                desc: 'Triển khai pipeline tự động từ code commit đến production trên AWS.',
+                fileName: 'devops_report.docx',
+                fileData: ''
+            }, {
+                id: 'a6',
+                name: 'Đồ án tốt nghiệp: AI trong giáo dục',
+                desc: 'Nghiên cứu ứng dụng học máy để cá nhân hóa lộ trình học tập.',
+                fileName: 'thesis_ai_education.pdf',
                 fileData: ''
             }]
         };
@@ -332,7 +414,10 @@
         function renderSkills() {
             const container = document.getElementById('skillsContainer');
             container.innerHTML = sampleData.skills.map((skill, idx) =>
-                `<span class="skill-tag" style="transition-delay: ${idx * 60}ms">${escapeHtml(skill)}</span>`
+                `<span class="skill-tag" style="transition-delay: ${idx * 40}ms">
+                        <i class="fa-regular fa-circle-check text-[#2e86de] mr-1.5 text-xs"></i>
+                        ${escapeHtml(skill)}
+                    </span>`
             ).join('');
         }
 
@@ -340,11 +425,19 @@
             const container = document.getElementById('projectsContainer');
             container.innerHTML = sampleData.projects.map((p, idx) =>
                 `
-                    <div class="card-item p-4 flex flex-col" style="transition-delay: ${idx * 100}ms">
-                        <img src="${p.image}" class="w-full h-44 object-cover rounded-2xl mb-3" alt="${escapeHtml(p.name)}" loading="lazy" />
-                        <h4 class="font-bold text-[#4a2e32] text-lg">${escapeHtml(p.name)}</h4>
-                        <p class="text-sm text-[#6b4b4f] flex-1 mt-1">${escapeHtml(p.desc)}</p>
-                        ${p.link ? `<a href="${p.link}" target="_blank" class="text-[#f4a7bb] text-sm font-medium hover:underline mt-2 inline-flex items-center gap-1"><i class="fa-regular fa-arrow-up-right-from-square"></i> Xem dự án</a>` : ''}
+                    <div class="card-tech p-5 flex flex-col" style="transition-delay: ${idx * 80}ms">
+                        <div class="relative w-full h-44 mb-3 rounded-2xl overflow-hidden">
+                            <img src="${p.image}" class="w-full h-full object-cover" alt="${escapeHtml(p.name)}" loading="lazy" />
+                            <div class="absolute top-2 left-2 bg-[#2e86de] text-white text-xs px-3 py-1 rounded-full font-semibold">
+                                <i class="fa-regular fa-code"></i> Dự án
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-[#1a3a5a] text-lg">${escapeHtml(p.name)}</h4>
+                        <p class="text-sm text-[#4a6a7a] flex-1 mt-1 leading-relaxed">${escapeHtml(p.desc)}</p>
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-[#2e86de]/10">
+                            ${p.link ? `<a href="${p.link}" target="_blank" class="text-[#2e86de] text-sm font-medium hover:underline inline-flex items-center gap-1"><i class="fa-regular fa-arrow-up-right-from-square"></i> Xem chi tiết</a>` : ''}
+                            <span class="text-xs text-[#4a7a9a]"><i class="fa-regular fa-calendar"></i> 2026</span>
+                        </div>
                     </div>
                 `
             ).join('');
@@ -354,16 +447,23 @@
             const container = document.getElementById('assignmentsContainer');
             container.innerHTML = sampleData.assignments.map((a, idx) =>
                 `
-                    <div class="card-item p-4 flex flex-wrap items-center justify-between gap-3" style="transition-delay: ${idx * 120}ms">
-                        <div class="flex items-center gap-4">
-                            <i class="fa-regular fa-file-pdf text-2xl text-[#f4a7bb]"></i>
+                    <div class="card-tech p-4 flex flex-wrap items-center justify-between gap-3" style="transition-delay: ${idx * 60}ms">
+                        <div class="flex items-center gap-4 min-w-[200px]">
+                            <div class="w-10 h-10 rounded-full bg-[#2e86de]/10 flex items-center justify-center text-[#2e86de]">
+                                <i class="fa-regular fa-file-lines text-xl"></i>
+                            </div>
                             <div>
-                                <p class="font-semibold text-[#4a2e32]">${escapeHtml(a.name)}</p>
-                                ${a.desc ? `<p class="text-sm text-[#6b4b4f]">${escapeHtml(a.desc)}</p>` : ''}
-                                ${a.fileName ? `<p class="text-xs text-[#b07a85]"><i class="fa-regular fa-paperclip mr-1"></i>${escapeHtml(a.fileName)}</p>` : ''}
+                                <p class="font-semibold text-[#1a3a5a]">${escapeHtml(a.name)}</p>
+                                ${a.desc ? `<p class="text-sm text-[#4a6a7a]">${escapeHtml(a.desc)}</p>` : ''}
+                                ${a.fileName ? `<p class="text-xs text-[#4a7a9a]"><i class="fa-regular fa-paperclip mr-1"></i>${escapeHtml(a.fileName)}</p>` : ''}
                             </div>
                         </div>
-                        ${a.fileData ? `<button onclick="alert('Tải file: ${escapeHtml(a.fileName)}')" class="text-[#b07a85] hover:text-[#f4a7bb] transition px-3 py-1 rounded-full hover:bg-[#fce4e8]"><i class="fa-regular fa-download"></i></button>` : ''}
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs bg-[#2e86de]/5 text-[#2e86de] px-3 py-1 rounded-full font-medium">
+                                <i class="fa-regular fa-clock"></i> 2026
+                            </span>
+                            ${a.fileData ? `<button onclick="alert('Tải file: ${escapeHtml(a.fileName)}')" class="text-[#2e86de] hover:text-[#1a6ab8] transition px-3 py-1 rounded-full hover:bg-[#2e86de]/10"><i class="fa-regular fa-download"></i> Tải</button>` : ''}
+                        </div>
                     </div>
                 `
             ).join('');
@@ -375,28 +475,34 @@
             return div.innerHTML;
         }
 
-        // ---------- INTERSECTION OBSERVER (FADE + POP-UP) ----------
+        // ---------- INTERSECTION OBSERVER (POP-UP 2 CHIỀU) ----------
         function observeElements() {
-            // Quan sát các section chính
+            // Quan sát các section chính (fade-in)
             const sections = document.querySelectorAll('.fade-section');
             const sectionObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
+                    } else {
+                        // *** POP-UP KHI LƯỚT LÊN: xóa class visible để ẩn đi ***
+                        entry.target.classList.remove('visible');
                     }
                 });
-            }, { threshold: 0.15 });
+            }, { threshold: 0.1 });
             sections.forEach(section => sectionObserver.observe(section));
 
             // Quan sát các card item (dự án, bài tập) và skill tags
-            const items = document.querySelectorAll('.card-item, .skill-tag');
+            const items = document.querySelectorAll('.card-tech, .skill-tag');
             const itemObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
+                    } else {
+                        // *** POP-UP 2 CHIỀU: ẩn khi lướt lên khỏi tầm nhìn ***
+                        entry.target.classList.remove('visible');
                     }
                 });
-            }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+            }, { threshold: 0.1, rootMargin: '0px 0px -10px 0px' });
             items.forEach(item => itemObserver.observe(item));
         }
 
@@ -407,12 +513,11 @@
             renderAssignments();
 
             // Kích hoạt observer sau khi render
-            setTimeout(observeElements, 100);
+            setTimeout(observeElements, 150);
 
-            // Thêm smooth scroll cho các link (đã có scroll-behavior: smooth)
-            console.log('🌸 PastelFolio với pop-up effect đã sẵn sàng!');
+            console.log('🚀 VNU Tech Portfolio ready!');
+            console.log('✨ Hiệu ứng pop-up 2 chiều đã được kích hoạt.');
         }
-
         document.addEventListener('DOMContentLoaded', init);
     </script>
 
